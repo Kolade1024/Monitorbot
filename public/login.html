@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reddit Monitor Login</title>
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body class="login-page">
+    <div class="card">
+      <h1>Reddit Monitor</h1>
+      <form id="login-form">
+        <label>Username</label>
+        <input type="text" id="username" required />
+        <label>Password</label>
+        <input type="password" id="password" required />
+        <button type="submit">Sign in</button>
+      </form>
+      <p id="login-error" class="error"></p>
+    </div>
+    <script>
+      const form = document.getElementById('login-form');
+      const errorEl = document.getElementById('login-error');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorEl.textContent = '';
+        const res = await fetch('/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            username: document.getElementById('username').value,
+            password: document.getElementById('password').value
+          })
+        });
+        if (res.ok) {
+          window.location.href = '/dashboard';
+          return;
+        }
+        const body = await res.json();
+        errorEl.textContent = body.message || 'Login failed';
+      });
+    </script>
+  </body>
+</html>

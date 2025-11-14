@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reddit Monitor Dashboard</title>
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Reddit Monitor Dashboard</h1>
+      <button id="logout-btn">Logout</button>
+    </header>
+
+    <section class="status-grid">
+      <div class="card">
+        <h2>Bot Status</h2>
+        <p><strong>Status:</strong> <span id="bot-status">-</span></p>
+        <p><strong>Last check:</strong> <span id="last-check">-</span></p>
+        <p><strong>Poll interval:</strong> <span id="poll-interval">-</span> ms</p>
+        <div class="actions">
+          <button id="start-btn">Start</button>
+          <button id="stop-btn" class="secondary">Stop</button>
+        </div>
+        <form id="interval-form">
+          <label for="poll">Update Poll Interval (ms)</label>
+          <input type="number" id="poll" min="5000" step="1000" />
+          <button type="submit">Update Interval</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Add Subreddit</h2>
+        <form id="subreddit-form">
+          <input type="text" id="subreddit-input" placeholder="e.g. forhire" required />
+          <button type="submit">Add</button>
+        </form>
+        <ul id="subreddit-list"></ul>
+      </div>
+      <div class="card">
+        <h2>Add Keyword</h2>
+        <form id="keyword-form">
+          <input type="text" id="keyword-input" placeholder="e.g. freelance" required />
+          <button type="submit">Add</button>
+        </form>
+        <ul id="keyword-list"></ul>
+      </div>
+      <div class="card">
+        <h2>Flair Filters (optional)</h2>
+        <form id="flair-form">
+          <input type="text" id="flair-input" placeholder="e.g. Hiring" />
+          <button type="submit">Add</button>
+        </form>
+        <ul id="flair-list"></ul>
+      </div>
+    </section>
+
+    <script src="/assets/js/dashboard.js" type="module"></script>
+  </body>
+</html>

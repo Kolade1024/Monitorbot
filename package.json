@@ -1,0 +1,39 @@
+{
+  "name": "redditalertbot",
+  "version": "1.0.0",
+  "description": "Real-time Reddit monitor that pipes freelance and remote job leads to Telegram with a web dashboard",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "setup:admin": "node scripts/createAdmin.js",
+    "check": "node scripts/healthCheck.js",
+    "test": "npm run check"
+  },
+  "keywords": [
+    "reddit",
+    "telegram",
+    "monitor",
+    "express",
+    "bot"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.4.1",
+    "connect-sqlite3": "^0.9.16",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "node-fetch": "^2.7.0",
+    "snoowrap": "^1.23.0",
+    "winston": "^3.18.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
